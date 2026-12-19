@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APEX | Formula Racing</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --red: #e10600;
+  --black: #080808;
+  --dark: #111;
+  --gray: #999;
+  --white: #f5f5f5;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Inter', sans-serif;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+nav {
+  height: 76px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 7%;
+  background: #080808;
+  border-bottom: 1px solid #292929;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 35px;
+  letter-spacing: -1px;
+}
+
+.logo span { color: var(--red); }
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.nav-links a:hover { color: var(--red); }
+
+.menu-btn {
+  display: none;
+  background: none;
+  color: white;
+  border: 0;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.hero {
+  min-height: 650px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 80px 7%;
+  background:
+    linear-gradient(90deg, #080808 0%, rgba(8,8,8,.8) 40%, rgba(8,8,8,.1) 100%),
+    linear-gradient(0deg, #080808, transparent 30%),
+    url('https://images.unsplash.com/photo-1532906619279-a4b7267faa66?auto=format&fit=crop&w=2000&q=85') center/cover;
+}
+
+.hero-content {
+  max-width: 650px;
+  position: relative;
+  z-index: 2;
+}
+
+.tag {
+  color: var(--red);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(65px, 10vw, 125px);
+  line-height: .85;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.hero h1 span { color: var(--red); }
+
+.hero p {
+  color: #ccc;
+  line-height: 1.8;
+  margin: 28px 0;
+  max-width: 440px;
+  font-size: 14px;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--red);
+  padding: 15px 25px;
+  color: white;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: .3s;
+}
+
+.btn:hover {
+  background: white;
+  color: black;
+  transform: translateY(-3px);
+}
+
+.section {
+  padding: 90px 7%;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 35px;
+  gap: 20px;
+}
+
+.section-heading h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 48px;
+  text-transform: uppercase;
+}
+
+.section-heading span {
+  color: var(--red);
+}
+
+.section-heading p {
+  color: var(--gray);
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.news-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 20px;
+}
+
+.news-card {
+  background: #151515;
+  overflow: hidden;
+  transition: .3s;
+}
+
+.news-card:hover { transform: translateY(-7px); }
+
+.news-card img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  display: block;
+}
+
+.news-card:first-child img { height: 280px; }
+
+.news-content { padding: 23px; }
+
+.news-content small {
+  color: var(--red);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.news-content h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 27px;
+  line-height: 1.1;
+  margin: 12px 0;
+  text-transform: uppercase;
+}
+
+.news-content p {
+  color: var(--gray);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.teams {
+  background: #111;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.team {
+  padding: 30px;
+  background: #1b1b1b;
+  border-top: 4px solid var(--red);
+  transition: .3s;
+}
+
+.team:hover {
+  background: #252525;
+  transform: translateY(-5px);
+}
+
+.team .number {
+  font-family: 'Barlow Condensed', sans-serif;
+  color: #444;
+  font-size: 55px;
+  font-weight: 900;
+}
+
+.team h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 29px;
+  text-transform: uppercase;
+  margin: 8px 0;
+}
+
+.team p {
+  font-size: 12px;
+  color: var(--gray);
+}
+
+.schedule-list { border-top: 1px solid #333; }
+
+.race {
+  display: grid;
+  grid-template-columns: 70px 1fr 150px;
+  align-items: center;
+  padding: 23px 10px;
+  border-bottom: 1px solid #333;
+  transition: .3s;
+}
+
+.race:hover { background: #171717; }
+
+.race .round {
+  font-family: 'Barlow Condensed', sans-serif;
+  color: var(--red);
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.race h3 {
+  font-size: 15px;
+  text-transform: uppercase;
+}
+
+.race p {
+  color: var(--gray);
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+.race .status {
+  text-align: right;
+  color: #aaa;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.standings {
+  background: #111;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th {
+  color: #888;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 17px 12px;
+  border-bottom: 1px solid #333;
+}
+
+td {
+  padding: 20px 12px;
+  border-bottom: 1px solid #292929;
+  font-size: 13px;
+}
+
+tr:hover td { background: #1b1b1b; }
+
+.position {
+  color: var(--red);
+  font-weight: 800;
+}
+
+.driver { font-weight: 700; }
+
+.points {
+  text-align: right;
+  font-weight: 800;
+}
+
+footer {
+  padding: 50px 7%;
+  border-top: 1px solid #292929;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: center;
+}
+
+footer p {
+  color: #777;
+  font-size: 11px;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: .7s ease;
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media(max-width: 850px) {
+  .news-grid { grid-template-columns: 1fr 1fr; }
+  .news-card:first-child { grid-column: span 2; }
+  .team-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media(max-width: 600px) {
+  nav { padding: 0 5%; }
+  .menu-btn { display: block; }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 76px;
+    left: 0;
+    width: 100%;
+    background: #111;
+    flex-direction: column;
+    padding: 25px;
+  }
+  .nav-links.active { display: flex; }
+  .hero { min-height: 570px; padding: 60px 6%; }
+  .section { padding: 65px 6%; }
+  .news-grid, .team-grid { grid-template-columns: 1fr; }
+  .news-card:first-child { grid-column: auto; }
+  .section-heading h2 { font-size: 38px; }
+  .race { grid-template-columns: 45px 1fr 90px; }
+  footer { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a href="#" class="logo">APEX<span>.</span></a>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#news">News</a></li>
+    <li><a href="#teams">Teams</a></li>
+    <li><a href="#schedule">Schedule</a></li>
+    <li><a href="#standings">Standings</a></li>
+  </ul>
+
+  <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+</nav>
+
+<header class="hero" id="home">
+  <div class="hero-content">
+    <div class="tag">The world of motorsport</div>
+    <h1>Beyond<br>the <span>limit.</span></h1>
+    <p>
+      Speed. Strategy. Precision. Explore the world of Formula
+      racing through the stories, teams, and drivers that define
+      the pinnacle of motorsport.
+    </p>
+    <a href="#news" class="btn">Explore the world →</a>
+  </div>
+</header>
+
+<section class="section" id="news">
+  <div class="section-heading reveal">
+    <div>
+      <p>THE LATEST STORIES</p>
+      <h2>Racing <span>News.</span></h2>
+    </div>
+    <p>01 / EDITORIAL</p>
+  </div>
+
+  <div class="news-grid">
+    <article class="news-card reveal">
+      <img src="https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=900&q=80" alt="Performance car">
+      <div class="news-content">
+        <small>FEATURE / TECHNOLOGY</small>
+        <h3>The engineering behind every millisecond</h3>
+        <p>A look at the precision, innovation, and engineering that make modern racing extraordinary.</p>
+      </div>
+    </article>
+
+    <article class="news-card reveal">
+      <img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=700&q=80" alt="Sports car">
+      <div class="news-content">
+        <small>RACING / CULTURE</small>
+        <h3>More than just speed</h3>
+        <p>Discover the people and passion behind the racing world.</p>
+      </div>
+    </article>
+
+    <article class="news-card reveal">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=700&q=80" alt="Racing vehicle">
+      <div class="news-content">
+        <small>INSIDE THE PADDOCK</small>
+        <h3>The pursuit of perfection</h3>
+        <p>How preparation and teamwork shape performance on race day.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section teams" id="teams">
+  <div class="section-heading reveal">
+    <div>
+      <p>THE COMPETITORS</p>
+      <h2>Meet the <span>Teams.</span></h2>
+    </div>
+    <p>02 / GRID</p>
+  </div>
+
+  <div class="team-grid">
+    <article class="team reveal">
+      <div class="number">01</div>
+      <h3>Scuderia Ferrari</h3>
+      <p>ITALY · MARANELLO</p>
+    </article>
+
+    <article class="team reveal">
+      <div class="number">02</div>
+      <h3>McLaren Racing</h3>
+      <p>UNITED KINGDOM · WOKING</p>
+    </article>
+
+    <article class="team reveal">
+      <div class="number">03</div>
+      <h3>Mercedes-AMG</h3>
+      <p>UNITED KINGDOM · BRACKLEY</p>
+    </article>
+
+    <article class="team reveal">
+      <div class="number">04</div>
+      <h3>Red Bull Racing</h3>
+      <p>UNITED KINGDOM · MILTON KEYNES</p>
+    </article>
+
+    <article class="team reveal">
+      <div class="number">05</div>
+      <h3>Aston Martin</h3>
+      <p>UNITED KINGDOM · SILVERSTONE</p>
+    </article>
+
+    <article class="team reveal">
+      <div class="number">06</div>
+      <h3>Williams Racing</h3>
+      <p>UNITED KINGDOM · GROVE</p>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="schedule">
+  <div class="section-heading reveal">
+    <div>
+      <p>THE RACE CALENDAR</p>
+      <h2>Race <span>Schedule.</span></h2>
+    </div>
+    <p>03 / CALENDAR</p>
+  </div>
+
+  <div class="schedule-list">
+    <div class="race reveal">
+      <div class="round">01</div>
+      <div>
+        <h3>Australian Grand Prix</h3>
+        <p>Melbourne · Australia</p>
+      </div>
+      <div class="status">Race calendar</div>
+    </div>
+
+    <div class="race reveal">
+      <div class="round">02</div>
+      <div>
+        <h3>Japanese Grand Prix</h3>
+        <p>Suzuka · Japan</p>
+      </div>
+      <div class="status">Race calendar</div>
+    </div>
+
+    <div class="race reveal">
+      <div class="round">03</div>
+      <div>
+        <h3>Monaco Grand Prix</h3>
+        <p>Monte Carlo · Monaco</p>
+      </div>
+      <div class="status">Race calendar</div>
+    </div>
+
+    <div class="race reveal">
+      <div class="round">04</div>
+      <div>
+        <h3>British Grand Prix</h3>
+        <p>Silverstone · United Kingdom</p>
+      </div>
+      <div class="status">Race calendar</div>
+    </div>
+  </div>
+</section>
+
+<section class="section standings" id="standings">
+  <div class="section-heading reveal">
+    <div>
+      <p>THE CHAMPIONSHIP</p>
+      <h2>Driver <span>Standings.</span></h2>
+    </div>
+    <p>04 / RANKING</p>
+  </div>
+
+  <p style="color:#888;font-size:11px;margin-bottom:20px">
+    DEMONSTRATION DATA · NOT OFFICIAL LIVE STANDINGS
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>POS</th>
+        <th>DRIVER</th>
+        <th>TEAM</th>
+        <th style="text-align:right">PTS</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="position">01</td>
+        <td class="driver">Driver One</td>
+        <td>Team A</td>
+        <td class="points">100</td>
+      </tr>
+      <tr>
+        <td class="position">02</td>
+        <td class="driver">Driver Two</td>
+        <td>Team B</td>
+        <td class="points">92</td>
+      </tr>
+      <tr>
+        <td class="position">03</td>
+        <td class="driver">Driver Three</td>
+        <td>Team C</td>
+        <td class="points">85</td>
+      </tr>
+      <tr>
+        <td class="position">04</td>
+        <td class="driver">Driver Four</td>
+        <td>Team D</td>
+        <td class="points">76</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<footer>
+  <a href="#" class="logo">APEX<span>.</span></a>
+  <p>AN INDEPENDENT MOTORSPORT EDITORIAL CONCEPT.</p>
+  <p>© <span id="year"></span> APEX. ALL RIGHTS RESERVED.</p>
+</footer>
+
+<script>
+const menuBtn = document.getElementById('menuBtn');
+const navLinks = document.getElementById('navLinks');
+
+menuBtn.addEventListener('click', () => {
+  navLinks.classList.toggle('active');
+});
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('active');
+  });
+});
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('show');
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(element => {
+  observer.observe(element);
+});
+
+document.getElementById('year').textContent =
+  new Date().getFullYear();
+</script>
+
+</body>
+</html>
